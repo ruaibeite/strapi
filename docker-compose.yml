@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: helz-postgres
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: helz_cms
+      POSTGRES_USER: helz
+      POSTGRES_PASSWORD: helz
+    volumes:
+      - helz_pgdata:/var/lib/postgresql/data
+
+volumes:
+  helz_pgdata:
