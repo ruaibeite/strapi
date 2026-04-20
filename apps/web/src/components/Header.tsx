@@ -6,7 +6,11 @@ import Link from "next/link";
 import logo from "@/app/logo.png";
 
 function Container({ children }: { children: React.ReactNode }) {
-  return <div className="mx-auto w-full max-w-6xl px-5">{children}</div>;
+  return (
+    <div className="mx-auto w-full px-5 lg:w-[calc(1300*var(--dpx))] lg:px-0">
+      {children}
+    </div>
+  );
 }
 
 export default function Header() {
@@ -20,9 +24,9 @@ export default function Header() {
   ];
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 bg-[#FFFFFF]/40 backdrop-blur-md">
+    <header className="fixed inset-x-0 top-0 z-50 bg-white/0 backdrop-blur-sm">
       <Container>
-        <div className="grid h-16 grid-cols-[auto_1fr_auto] items-center">
+        <div className="grid h-16 grid-cols-[auto_1fr_auto] items-center gap-x-8 lg:gap-x-[calc(120*var(--dpx))]">
           <div className="flex items-center gap-3">
             <Link href="/" className="flex items-center gap-3">
               <Image

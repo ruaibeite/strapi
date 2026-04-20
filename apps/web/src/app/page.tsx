@@ -1,9 +1,18 @@
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import { getProducts } from "@/lib/strapi";
 import banner from "@/assets/home/banner.png";
+import dayuWhite from "@/assets/home/dayuwhite.png";
+import dayuGreen from "@/assets/home/dayugreen.png";
+import icon1 from "@/assets/home/icon1.png";
+import icon2 from "@/assets/home/icon2.png";
+import icon3 from "@/assets/home/icon3.png";
 
 function Container({ children }: { children: React.ReactNode }) {
-  return <div className="mx-auto w-full max-w-6xl px-5">{children}</div>;
+  return (
+    <div className="mx-auto w-full px-5 lg:w-[calc(1300*var(--dpx))] lg:px-0">
+      {children}
+    </div>
+  );
 }
 
 function SectionTitle({
@@ -30,38 +39,29 @@ function SectionTitle({
 }
 
 function FeatureCard({
+  icon,
   title,
   description,
 }: {
+  icon: StaticImageData;
   title: string;
   description: string;
 }) {
   return (
-    <div className="rounded-2xl border border-zinc-200/70 bg-white p-6 shadow-sm">
-      <div className="flex items-start gap-4">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
-          <svg
-            viewBox="0 0 24 24"
-            width="20"
-            height="20"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              d="M4 8.5L12 4l8 4.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V8.5Z"
-              stroke="currentColor"
-              strokeWidth="1.5"
-            />
-            <path
-              d="M9 20v-7a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v7"
-              stroke="currentColor"
-              strokeWidth="1.5"
-            />
-          </svg>
+    <div className="flex gap-6 px-6 py-10 lg:gap-[calc(24*var(--dpx))] lg:px-[calc(48*var(--dpx))] lg:py-[calc(44*var(--dpx))]">
+      <Image
+        src={icon}
+        alt=""
+        width={60}
+        height={60}
+        className="mt-1 h-[60px] w-[60px] shrink-0 lg:mt-[calc(16*var(--dpx))] lg:h-[calc(60*var(--dpx))] lg:w-[calc(60*var(--dpx))]"
+      />
+      <div>
+        <div className="whitespace-nowrap font-sans text-[24px] font-bold leading-[36px] tracking-[0.02em] text-[#000000] lg:text-[calc(24*var(--dpx))] lg:leading-[calc(36*var(--dpx))]">
+          {title}
         </div>
-        <div>
-          <h3 className="text-sm font-semibold text-zinc-900">{title}</h3>
-          <p className="mt-2 text-sm leading-6 text-zinc-600">{description}</p>
+        <div className="mt-2 font-sans text-[16px] font-normal leading-[24px] tracking-[0em] text-[#333333] lg:text-[calc(16*var(--dpx))] lg:leading-[calc(24*var(--dpx))]">
+          {description}
         </div>
       </div>
     </div>
@@ -245,7 +245,7 @@ export default async function Home() {
     <div className="min-h-screen bg-white text-zinc-900">
 
       <main className="flex-1">
-        <section className="relative -mt-16 pt-16">
+        <section className="relative -mt-16">
           <div
             className="relative w-full overflow-hidden"
             style={{ aspectRatio: "1536 / 770" }}
@@ -258,55 +258,121 @@ export default async function Home() {
               className="object-cover"
             />
             <div className="absolute inset-0">
-              <Container>
-                <div className="relative z-10 py-14 lg:py-20">
-                  <h1 className="mt-5 text-balance text-4xl font-semibold tracking-tight text-zinc-950 sm:text-5xl">
-                    Energy Storage Systems for EPC Projects
-                  </h1>
-                  <p className="mt-5 max-w-xl text-pretty text-base leading-7 text-zinc-600 sm:text-lg">
-                    Engineering-driven solutions for design, integration, and
-                    delivery. From planning to commissioning, coordinate every
-                    step with clarity and confidence.
-                  </p>
-                  <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                    <a
-                      href="/contact"
-                      className="inline-flex h-11 items-center justify-center rounded-full bg-emerald-600 px-6 text-sm font-medium text-white shadow-sm transition-colors hover:bg-emerald-700"
-                    >
+              <div className="absolute left-6 top-24 w-[calc(100%-48px)] lg:left-[calc(117*var(--dpx))] lg:top-[calc(288*var(--dpx))] lg:w-[calc(640*var(--dpx))]">
+                <h1 className="font-sans text-[32px] font-black leading-[38.4px] tracking-[0.02em] text-[#02774B] lg:text-[calc(52*var(--dpx))] lg:leading-[calc(62.4*var(--dpx))]">
+                  <span className="block whitespace-nowrap">
+                    Commercial &amp; Industrial
+                  </span>
+                  <span className="block whitespace-nowrap">
+                    Energy Storage Systems
+                  </span>
+                  <span className="block whitespace-nowrap">for EPC Projects</span>
+                </h1>
+                <p className="mt-4 font-sans text-[16px] font-normal leading-[24px] tracking-[0em] text-[#2A2A2A] lg:text-[calc(16*var(--dpx))] lg:leading-[calc(24*var(--dpx))]">
+                  Engineering-driven ESS solutions for EPC contractors, system
+                  integrators. We are not only a factory-direct ESS manufacturer,
+                  but also your trusted technical and project consultant.
+                </p>
+                <div className="mt-7 flex flex-col gap-4 sm:flex-row lg:gap-[calc(32*var(--dpx))]">
+                  <a
+                    href="/contact"
+                    className="inline-flex h-[34px] w-[220px] items-center overflow-hidden bg-[#02774B] font-sans text-[18px] font-normal leading-[27px] text-white opacity-100 lg:h-[calc(34*var(--dpx))] lg:w-[calc(220*var(--dpx))] lg:text-[calc(18*var(--dpx))] lg:leading-[calc(27*var(--dpx))]"
+                  >
+                    <span className="min-w-0 flex-1 whitespace-nowrap px-2 text-center">
                       Request a proposal
-                    </a>
-                    <a
-                      href="#solutions"
-                      className="inline-flex h-11 items-center justify-center rounded-full border border-zinc-200 bg-white px-6 text-sm font-medium text-zinc-900 transition-colors hover:bg-zinc-50"
+                    </span>
+                    <span
+                      className="flex h-full w-[34px] items-center justify-center lg:w-[calc(34*var(--dpx))]"
+                      style={{ background: "var(--Color, #02774B)" }}
                     >
+                      <Image
+                        src={dayuWhite}
+                        alt=""
+                        width={16}
+                        height={16}
+                        className="h-[16px] w-[16px] lg:h-[calc(16*var(--dpx))] lg:w-[calc(16*var(--dpx))]"
+                      />
+                    </span>
+                  </a>
+                  <a
+                    href="#solutions"
+                    className="inline-flex h-[34px] w-[220px] items-center overflow-hidden bg-white font-sans text-[18px] font-normal leading-[27px] text-[#02774B] opacity-100 lg:h-[calc(34*var(--dpx))] lg:w-[calc(220*var(--dpx))] lg:text-[calc(18*var(--dpx))] lg:leading-[calc(27*var(--dpx))]"
+                  >
+                    <span className="min-w-0 flex-1 whitespace-nowrap px-2 text-center">
                       Explore solutions
-                    </a>
-                  </div>
+                    </span>
+                    <span className="flex h-full w-[34px] items-center justify-center bg-white lg:w-[calc(34*var(--dpx))]">
+                      <Image
+                        src={dayuGreen}
+                        alt=""
+                        width={16}
+                        height={16}
+                        className="h-[16px] w-[16px] lg:h-[calc(16*var(--dpx))] lg:w-[calc(16*var(--dpx))]"
+                      />
+                    </span>
+                  </a>
                 </div>
-              </Container>
+              </div>
             </div>
           </div>
         </section>
 
-        <section className="border-t border-zinc-200/70 bg-zinc-50/60 py-14 sm:py-16">
+        <section className="border-t border-zinc-200/70 bg-white py-14 sm:py-16">
           <Container>
-            <SectionTitle
-              title="Energy Storage Projects Require Engineering Coordination"
-              subtitle="Standardize architecture, align installation plans, and track progress across stakeholders."
-            />
-            <div className="mt-10 grid gap-5 md:grid-cols-3">
-              <FeatureCard
-                title="System Architecture"
-                description="Define clear boundaries for BESS, PCS, EMS, and SCADA integration with proven engineering patterns."
-              />
-              <FeatureCard
-                title="Installation Coordination"
-                description="Align civil, electrical, and commissioning work packages with predictable interfaces and milestones."
-              />
-              <FeatureCard
-                title="Project Tracking"
-                description="Keep documents, approvals, and delivery checkpoints visible so every team works from the same source."
-              />
+            <div className="mx-auto text-center">
+              <h2 className="font-sans text-[32px] font-bold leading-[44.8px] tracking-[0em] text-[#000000] lg:text-[calc(36*var(--dpx))] lg:leading-[calc(50.4*var(--dpx))]">
+                <span className="block whitespace-nowrap">
+                  Energy Storage Projects Require
+                </span>
+                <span className="block whitespace-nowrap">
+                  Engineering Coordination
+                </span>
+              </h2>
+              <div className="mx-auto mt-4 h-[3px] w-[40px] bg-[#02774B] lg:mt-[calc(16*var(--dpx))] lg:h-[calc(3*var(--dpx))] lg:w-[calc(40*var(--dpx))]" />
+              <p className="mx-auto mt-4 w-full px-6 font-sans text-[14px] font-normal leading-[21px] tracking-[0em] text-[#333333] lg:mt-[calc(16*var(--dpx))] lg:w-[calc(760*var(--dpx))] lg:px-0 lg:text-[calc(14*var(--dpx))] lg:leading-[calc(21*var(--dpx))]">
+                <span className="block">
+                  Successful projects require close collaboration between
+                </span>
+                <span className="block">EPC teams and experienced ESS manufacturers.</span>
+              </p>
+            </div>
+            <div className="mt-12 overflow-hidden bg-white shadow-[6px_10px_20px_0px_#817F7F33] lg:mt-[calc(48*var(--dpx))] lg:shadow-[calc(6*var(--dpx))_calc(10*var(--dpx))_calc(20*var(--dpx))_0px_#817F7F33]">
+              <div className="grid md:grid-cols-3">
+                {[
+                  {
+                    icon: icon1,
+                    title: "System Architecture",
+                    description:
+                      "Must match real load profiles and project requirements.",
+                  },
+                  {
+                    icon: icon2,
+                    title: "Installation Conditions",
+                    description:
+                      "Grid access and site environment vary across projects.",
+                  },
+                  {
+                    icon: icon3,
+                    title: "Project Timeline",
+                    description:
+                      "Equipment selection directly affects delivery and commissioning.",
+                  },
+                ].map((x, idx) => (
+                  <div key={x.title} className="relative">
+                    {idx === 0 ? null : (
+                      <>
+                        <div className="absolute left-6 right-6 top-0 h-px bg-[#E5E5E5] md:hidden" />
+                        <div className="absolute left-0 hidden w-px bg-[#E5E5E5] md:block md:bottom-8 md:top-8 lg:bottom-[calc(26*var(--dpx))] lg:top-[calc(26*var(--dpx))]" />
+                      </>
+                    )}
+                    <FeatureCard
+                      icon={x.icon}
+                      title={x.title}
+                      description={x.description}
+                    />
+                  </div>
+                ))}
+              </div>
             </div>
           </Container>
         </section>
